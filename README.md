@@ -39,7 +39,7 @@ SDK ini menggunakan `reqwest` dengan `rustls`, sehingga tidak membutuhkan OpenSS
 
 ```toml
 [dependencies]
-invezgo-sdk = "0.2"
+invezgo-sdk = "0.7"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -366,7 +366,7 @@ while let Some(current) = page {
 Fitur opsional `webhook` menyediakan verifikasi signature HMAC-SHA256 dan parsing payload webhook Invezgo. Fungsi ini berdiri sendiri dan tidak membutuhkan client maupun API key, cukup `secret` webhook dari [halaman pengaturan API](https://invezgo.com/id/setting/api).
 
 ```toml
-invezgo-sdk = { version = "0.5", features = ["webhook"] }
+invezgo-sdk = { version = "0.7", features = ["webhook"] }
 ```
 
 ```rust,ignore
@@ -396,7 +396,7 @@ match event.name().as_str() {
 Fitur opsional `websocket` menyediakan client real-time untuk running trade, order book, quote saham, dan indeks melalui `wss://api.invezgo.com/ws`. Fitur ini membutuhkan paket Developer Elite dan runtime Tokio.
 
 ```toml
-invezgo-sdk = { version = "0.5", features = ["websocket"] }
+invezgo-sdk = { version = "0.7", features = ["websocket"] }
 ```
 
 ```rust,ignore
@@ -412,7 +412,7 @@ while let Some(event) = rt.next().await {
     match event? {
         RealtimeEvent::Trades { data, .. } => {
             for t in data {
-                println!("{} {} {} {}", t.code, t.price, t.lot, t.side);
+                println!("{} {} {} {:?}", t.code, t.price, t.lot, t.side);
             }
         }
         RealtimeEvent::Orderbook { code, side, levels, .. } => println!("{code} {side} {levels:?}"),

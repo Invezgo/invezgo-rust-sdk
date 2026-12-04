@@ -656,7 +656,7 @@ impl std::fmt::Display for StockRunningTradeSort {
 /// Query parameters for `GET /analysis/running-trade/{code}` (Stock Running Trade).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct StockRunningTradeParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2026-03-25`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
     /// Nomor halaman, dimulai dari 1. (default `1`, min `1`, example `1`)
     pub page: Option<i64>,
@@ -1080,14 +1080,14 @@ impl std::fmt::Display for MultiTimeChartTimeframe {
     }
 }
 
-/// Query parameters for `GET /analysis/chart/multi-time/{code}` (Stock/Index Multi Timeframe Chart).
+/// Query parameters for `GET /analysis/chart/multi-time/{code}` (Stock Multi Timeframe Chart).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct MultiTimeChartParams {
     /// Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`. (example `2024-12-01`)
     pub from: String,
     /// Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. (example `2024-12-31`)
     pub to: String,
-    /// Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. (default `D`, example `D`)
+    /// Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. (default `D`, example `D`)
     pub timeframe: Option<MultiTimeChartTimeframe>,
 }
 
@@ -1111,7 +1111,7 @@ impl MultiTimeChartParams {
 /// Query parameters for `GET /analysis/large-orders/{code}` (Stock Large Orders).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct LargeOrdersParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
 }
 
@@ -1131,7 +1131,7 @@ impl LargeOrdersParams {
 /// Query parameters for `GET /analysis/candle-brokers/{code}` (Stock Candle Brokers).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct CandleBrokersParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
     /// Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). (example `09:00:00`)
     pub timefrom: String,
@@ -1155,7 +1155,7 @@ impl CandleBrokersParams {
 /// Query parameters for `GET /analysis/footprint/{code}` (Stock Footprint).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct FootprintParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
 }
 
@@ -2874,7 +2874,7 @@ impl std::fmt::Display for MomentumChartScope {
 /// Query parameters for `GET /analysis/momentum-chart/{code}` (Stock Momentum Chart).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct MomentumChartParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
     /// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. (min `1`, max `365`, example `60`)
     pub range: i64,
@@ -3022,7 +3022,7 @@ impl std::fmt::Display for IntradayInventoryChartMarket {
 /// Query parameters for `GET /analysis/intraday-inventory-chart/{code}` (Stock Intraday Inventory Chart).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct IntradayInventoryChartParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
     /// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. (min `1`, max `365`, example `60`)
     pub range: i64,
@@ -3184,7 +3184,7 @@ impl std::fmt::Display for SankeyChartMarket {
 /// Query parameters for `GET /analysis/sankey-chart/{code}` (Stock Distribution Chart).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct SankeyChartParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
     /// Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. (example `value`)
     pub r#type: SankeyChartType,
@@ -3212,7 +3212,7 @@ impl SankeyChartParams {
 /// Query parameters for `GET /analysis/price-table/{code}` (Stock Price Table).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct PriceTableParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
 }
 
@@ -3232,9 +3232,9 @@ impl PriceTableParams {
 /// Query parameters for `GET /analysis/time-table/{code}` (Stock Time Table).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct TimeTableParams {
-    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. (example `2024-12-30`)
+    /// Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (example `2026-11-30`)
     pub date: String,
-    /// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. (min `1`, max `365`, example `60`)
+    /// Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. (min `1`, max `60`, example `60`)
     pub range: i64,
 }
 

@@ -75,7 +75,7 @@ async fn queued_subscriptions_sent_after_connected_and_messages_decoded() {
     assert_eq!(recv(&mut ws).await, json!({"op":"subscribe","channel":"index","codes":["COMPOSITE"]}));
 
     send(&mut ws, json!({"type":"subscribed","channel":"trades","codes":"*","min_lot":0,"min_value":0})).await;
-    send(&mut ws, json!({"type":"trades","ts":1793240653184_i64,"data":[{"id":"202610290000255958","time":"092413","code":"ISAT","price":1465.0,"lot":9,"value":1318500,"change":-105.0,"side":"buy"}]})).await;
+    send(&mut ws, json!({"type":"trades","ts":1793240653184_i64,"data":[{"id":"202610290000255958","time":"092413","code":"ISAT","board":"RG","price":1465.0,"lot":9,"value":1318500,"change":-105.0,"side":"buy"},{"id":"202612040000552146","time":"110430","code":"BBCA","board":"NG","price":5975.0,"lot":56,"value":33460000,"change":0.0,"side":null}]})).await;
     send(&mut ws, json!({"type":"orderbook","code":"BBCA","side":"bid","levels":[[9875,120]],"seq":null})).await;
     send(&mut ws, json!({"type":"stock","code":"BBCA","last":5650.0,"prev":5550.0,"open":null,"change_pct":1.8,"volume":114428700,"iev":7927800,"time":"110436","seq":4408664})).await;
     send(&mut ws, json!({"type":"index","code":"Investor33","last":5221.553,"change_pct":1.462,"volume":20865566335_i64,"time":"110512"})).await;
@@ -93,8 +93,9 @@ async fn queued_subscriptions_sent_after_connected_and_messages_decoded() {
         RealtimeEvent::Trades { ts, data } => {
             assert_eq!(ts, 1793240653184);
             let t = &data[0];
-            assert_eq!((t.id.as_str(), t.time.as_str(), t.code.as_str(), t.side.as_str()), ("202610290000255958", "092413", "ISAT", "buy"));
+            assert_eq!((t.id.as_str(), t.time.as_str(), t.code.as_str(), t.board.as_str(), t.side.as_deref()), ("202610290000255958", "092413", "ISAT", "RG", Some("buy")));
             assert_eq!((t.price, t.lot, t.value, t.change), (1465.0, 9, 1318500, -105.0));
+            assert_eq!((data[1].board.as_str(), data[1].side.as_deref()), ("NG", None));
         }
         e => panic!("{e:?}"),
     }

@@ -213,7 +213,7 @@ Get realtime/historical running trade transaction data for a specific stock code
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `page` | query | i64 | no | `1` | Nomor halaman, dimulai dari 1. |
 | `limit` | query | i64 | no | `50` | Jumlah transaksi per halaman. |
 | `type` | query | StockRunningTradeType: `All` = `ALL`, `Buy` = `BUY`, `Sell` = `SELL` | no | `ALL` | Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. |
@@ -357,20 +357,20 @@ Returns: `Vec<IndexChartItem>`.
 
 ### `get_multi_time_chart`
 
-**Stock/Index Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` · cache: `realtime`
+**Stock Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` · cache: `realtime`
 
 ```rust
 client.analysis().get_multi_time_chart(code: &str, params: &MultiTimeChartParams).await -> Result<Vec<MultiTimeChartItem>, InvezgoError>
 ```
 
-Get multi-timeframe chart data for stocks or indexes.
+Get multi-timeframe chart data for stocks.
 
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
-| `code` | path | &str | yes |  | Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. |
+| `code` | path | &str | yes |  | Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. |
 | `from` | query | String | yes |  | Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`. |
 | `to` | query | String | yes |  | Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. |
-| `timeframe` | query | MultiTimeChartTimeframe: `V1` = `1`, `V5` = `5`, `V15` = `15`, `V30` = `30`, `V60` = `60`, `D` = `D`, `W` = `W`, `M` = `M` | no | `D` | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. |
+| `timeframe` | query | MultiTimeChartTimeframe: `V1` = `1`, `V5` = `5`, `V15` = `15`, `V30` = `30`, `V60` = `60`, `D` = `D`, `W` = `W`, `M` = `M` | no | `D` | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. |
 
 Returns: `Vec<MultiTimeChartItem>`.
 
@@ -387,7 +387,7 @@ Get large aggressive orders for one trading day: trades are grouped by the aggre
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `LargeOrdersResponse`.
 
@@ -404,7 +404,7 @@ Get the brokers behind the trades of one time window (e.g. one candle) on a trad
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `timefrom` | query | String | yes |  | Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). |
 | `timeto` | query | String | yes |  | Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`. |
 
@@ -423,7 +423,7 @@ Get the footprint of one trading day: traded volume per minute per price, split 
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `FootprintResponse`.
 
@@ -845,7 +845,7 @@ Get momentum chart data for real-time transaction analysis with HAKA HAKI detail
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | query | i64 | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `scope` | query | MomentumChartScope: `Value` = `value`, `Volume` = `volume` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 
@@ -864,7 +864,7 @@ Get intraday inventory chart data for transaction analysis with broker activity 
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | query | i64 | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `type` | query | IntradayInventoryChartType: `Value` = `value`, `Volume` = `volume` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 | `total` | query | i64 | yes |  | Jumlah broker teratas yang ditampilkan. |
@@ -888,7 +888,7 @@ Get sankey chart data for crossing transaction visualization with broker flow de
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `type` | query | SankeyChartType: `Value` = `value`, `Volume` = `volume` | yes |  | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 | `buyer` | query | SankeyChartBuyer: `All` = `ALL`, `F` = `F`, `D` = `D` | yes |  | Jenis investor di sisi pembeli: `ALL` = seluruh investor, `F` = asing, `D` = domestik. |
 | `seller` | query | SankeyChartSeller: `All` = `ALL`, `F` = `F`, `D` = `D` | yes |  | Jenis investor di sisi penjual: `ALL` = seluruh investor, `F` = asing, `D` = domestik. |
@@ -909,7 +909,7 @@ Get daily stock trading price transaction table with volume and frequency detail
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Returns: `Vec<PriceTableItem>`.
 
@@ -926,7 +926,7 @@ Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and 
 | Parameter | In | Type | Required | Default | Description |
 |---|---|---|---|---|---|
 | `code` | path | &str | yes |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `date` | query | String | yes |  | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `range` | query | i64 | yes |  | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 
 Returns: `Vec<TimeTableItem>`.

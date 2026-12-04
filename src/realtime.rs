@@ -19,7 +19,7 @@
 //!     match event? {
 //!         RealtimeEvent::Trades { data, .. } => {
 //!             for t in data {
-//!                 println!("{} {} {} {}", t.code, t.price, t.lot, t.side);
+//!                 println!("{} {} {} {:?}", t.code, t.price, t.lot, t.side);
 //!             }
 //!         }
 //!         RealtimeEvent::Orderbook { code, side, levels, .. } => println!("{code} {side} {levels:?}"),
@@ -91,16 +91,18 @@ pub struct Trade {
     pub time: String,
     /// Stock code.
     pub code: String,
+    /// Board: `RG` (regular), `NG` (negotiated) or `TN` (cash).
+    pub board: String,
     /// Price.
     pub price: f64,
-    /// Volume in lots.
+    /// Volume in lots; fractional `NG` volume is rounded.
     pub lot: i64,
-    /// Value in Rupiah (`price * lot * 100`).
+    /// Value in Rupiah (`price * lot * 100`, from the unrounded volume).
     pub value: i64,
     /// Change versus the previous close.
     pub change: f64,
-    /// `buy` (HAKA) or `sell` (HAKI).
-    pub side: String,
+    /// `buy` (HAKA) or `sell` (HAKI); `None` on `NG` and `TN`, which have no aggressor.
+    pub side: Option<String>,
 }
 
 /// Full stock quote snapshot (`stock` channel). Fields not yet provided by the exchange are `None`.

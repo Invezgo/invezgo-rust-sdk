@@ -428,6 +428,8 @@ impl AnalysisApi<'_> {
     ///   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
     ///   - avg_price: Average price (Rupiah); equals price when unavailable
     ///
+    /// Limited to data for the last 3 months
+    ///
     /// `GET /analysis/running-trade/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/dashboard>.
     ///
@@ -673,9 +675,9 @@ impl AnalysisApi<'_> {
             .await
     }
 
-    /// **Stock/Index Multi Timeframe Chart**
+    /// **Stock Multi Timeframe Chart**
     ///
-    /// Get multi-timeframe chart data for stocks or indexes.
+    /// Get multi-timeframe chart data for stocks.
     ///
     /// Response:
     /// - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone)
@@ -687,7 +689,6 @@ impl AnalysisApi<'_> {
     ///
     /// Supports:
     /// - Stocks (e.g., BBCA, BBRI, TLKM)
-    /// - Indexes (e.g., COMPOSITE, LQ45, IDX30)
     ///
     /// Available Timeframes & Limitations:
     /// - 1: 1 minute (Limitation: Last 3 Months)
@@ -711,7 +712,7 @@ impl AnalysisApi<'_> {
     /// See <https://invezgo.com/id/chart/BBCA>.
     ///
     /// # Arguments
-    /// - `code`: Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. (example `BBCA`)
+    /// - `code`: Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. (example `BBCA`)
     pub async fn get_multi_time_chart(&self, code: &str, params: &crate::params::MultiTimeChartParams) -> Result<Vec<crate::models::MultiTimeChartItem>, InvezgoError> {
         self.client
             .transport()
@@ -738,8 +739,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/large-orders/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.
@@ -772,8 +772,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/candle-brokers/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.
@@ -805,8 +804,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/footprint/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.
@@ -1671,8 +1669,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/momentum-chart/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.
@@ -1707,8 +1704,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: Past 2 months \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/intraday-inventory-chart/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all>.
@@ -1736,8 +1732,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: Past 2 months \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/sankey-chart/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all>.
@@ -1764,8 +1759,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: Past 2 months \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/price-table/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.
@@ -1792,8 +1786,7 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Real-time
     ///
-    /// Limited to data for the last 2 years
-    /// Initial Data: Past 2 months \[ENTERPRISE\]
+    /// Limited to data for the last 3 months
     ///
     /// `GET /analysis/time-table/{code}` — cache tier: `realtime`.
     /// See <https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5>.

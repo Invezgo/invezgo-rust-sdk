@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0
+
+### Added
+- Realtime `trades` channel: `Trade.board` (`RG` regular, `NG` negotiated, `TN` cash). Negotiated and cash trades are now streamed under the normal stock code.
+
+### Changed
+- Realtime `trades` channel: **Breaking:** `Trade.side` is now `Option<String>` for `NG` and `TN` trades, which have no aggressor side.
+- Regenerated from the latest OpenAPI spec. Documentation only, no API or signature changes:
+  - Running trade, large orders, footprint, candle brokers, momentum chart, intraday inventory chart, sankey chart, price table and time table: `date` is limited to the last 3 months; older dates are rejected with 422.
+  - Multi timeframe chart: stocks only (index codes are no longer documented); history limits are now `1` = 1 month, `5` = 2 months, `15` = 4 months, `30` = 6 months, `60` = 12 months, `D`/`W`/`M` = 24 months.
+  - Time table: `range` is at most 60 minutes (was 365).
+
 ## 0.6.0
 
 ### Added
