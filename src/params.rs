@@ -660,7 +660,7 @@ pub struct StockRunningTradeParams {
     pub date: String,
     /// Nomor halaman, dimulai dari 1. (default `1`, min `1`, example `1`)
     pub page: Option<i64>,
-    /// Jumlah transaksi per halaman. (default `50`, min `1`, max `500`, example `50`)
+    /// Jumlah transaksi per halaman. (default `50`, min `1`, max `1000`, example `50`)
     pub limit: Option<i64>,
     /// Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. (default `ALL`, example `ALL`)
     pub r#type: Option<StockRunningTradeType>,
@@ -1343,7 +1343,7 @@ impl ShareholderRelationParams {
 /// Query parameters for `GET /analysis/shareholder/ksei/{code}` (Stock Shareholder KSEI).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct ShareholderKSEIParams {
-    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `36`, example `6`)
+    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `24`, example `6`)
     pub range: i64,
 }
 
@@ -1363,7 +1363,7 @@ impl ShareholderKSEIParams {
 /// Query parameters for `GET /analysis/shareholder/classification/{code}` (Stock Shareholder Full Classification).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct ShareholderClassificationParams {
-    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `36`, example `6`)
+    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `24`, example `6`)
     pub range: i64,
 }
 
@@ -1383,7 +1383,7 @@ impl ShareholderClassificationParams {
 /// Query parameters for `GET /analysis/free-float/{code}` (Stock Free Float).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct FreeFloatParams {
-    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `36`, example `6`)
+    /// Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (min `1`, max `24`, example `6`)
     pub range: i64,
 }
 
@@ -3254,7 +3254,7 @@ impl TimeTableParams {
 /// Query parameters for `GET /analysis/price-seasonality/{code}` (Stock Price Seasonality).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct PriceSeasonalityParams {
-    /// Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. (min `1`, max `120`, example `3`)
+    /// Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). (min `1`, max `120`, example `2`)
     pub range: i64,
 }
 
@@ -3536,9 +3536,6 @@ pub enum FinancialStatementType {
     /// `Q3`
     #[serde(rename = "Q3")]
     Q3,
-    /// `Q4`
-    #[serde(rename = "Q4")]
-    Q4,
 }
 
 impl FinancialStatementType {
@@ -3550,7 +3547,6 @@ impl FinancialStatementType {
             Self::Q1 => "Q1",
             Self::Q2 => "Q2",
             Self::Q3 => "Q3",
-            Self::Q4 => "Q4",
         }
     }
 }
@@ -3566,9 +3562,9 @@ impl std::fmt::Display for FinancialStatementType {
 pub struct FinancialStatementParams {
     /// Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). (example `IS`)
     pub statement: FinancialStatementStatement,
-    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (example `FY`)
+    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (example `FY`)
     pub r#type: FinancialStatementType,
-    /// Jumlah periode laporan terakhir yang ditampilkan. (default `8`, min `1`, max `8`, example `8`)
+    /// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (min `1`, max `8`, example `2`)
     pub limit: Option<i64>,
 }
 
@@ -3640,9 +3636,6 @@ pub enum FinancialStatementChartType {
     /// `Q3`
     #[serde(rename = "Q3")]
     Q3,
-    /// `Q4`
-    #[serde(rename = "Q4")]
-    Q4,
 }
 
 impl FinancialStatementChartType {
@@ -3654,7 +3647,6 @@ impl FinancialStatementChartType {
             Self::Q1 => "Q1",
             Self::Q2 => "Q2",
             Self::Q3 => "Q3",
-            Self::Q4 => "Q4",
         }
     }
 }
@@ -3670,9 +3662,9 @@ impl std::fmt::Display for FinancialStatementChartType {
 pub struct FinancialStatementChartParams {
     /// Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). (example `IS`)
     pub statement: FinancialStatementChartStatement,
-    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (example `FY`)
+    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (example `FY`)
     pub r#type: FinancialStatementChartType,
-    /// Jumlah periode laporan terakhir yang ditampilkan. (default `8`, min `1`, max `8`, example `8`)
+    /// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (min `1`, max `8`, example `2`)
     pub limit: Option<i64>,
     /// ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. (example `4e2a2ad6e9b8adbfb2c135edf0f86f5e`)
     pub account: String,
@@ -3714,9 +3706,6 @@ pub enum KeystatType {
     /// `Q3`
     #[serde(rename = "Q3")]
     Q3,
-    /// `Q4`
-    #[serde(rename = "Q4")]
-    Q4,
 }
 
 impl KeystatType {
@@ -3728,7 +3717,6 @@ impl KeystatType {
             Self::Q1 => "Q1",
             Self::Q2 => "Q2",
             Self::Q3 => "Q3",
-            Self::Q4 => "Q4",
         }
     }
 }
@@ -3742,9 +3730,9 @@ impl std::fmt::Display for KeystatType {
 /// Query parameters for `GET /analysis/keystat/{code}` (Stock Key Statistics).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct KeystatParams {
-    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (example `FY`)
+    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (example `FY`)
     pub r#type: KeystatType,
-    /// Jumlah periode terakhir yang ditampilkan. (default `8`, min `1`, max `8`, example `8`)
+    /// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (min `1`, max `8`, example `2`)
     pub limit: Option<i64>,
 }
 
@@ -3784,9 +3772,6 @@ pub enum KeystatChartType {
     /// `Q3`
     #[serde(rename = "Q3")]
     Q3,
-    /// `Q4`
-    #[serde(rename = "Q4")]
-    Q4,
 }
 
 impl KeystatChartType {
@@ -3798,7 +3783,6 @@ impl KeystatChartType {
             Self::Q1 => "Q1",
             Self::Q2 => "Q2",
             Self::Q3 => "Q3",
-            Self::Q4 => "Q4",
         }
     }
 }
@@ -3812,9 +3796,9 @@ impl std::fmt::Display for KeystatChartType {
 /// Query parameters for `GET /analysis/keystat-chart/{code}` (Stock Key Statistics Chart).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct KeystatChartParams {
-    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (example `FY`)
+    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (example `FY`)
     pub r#type: KeystatChartType,
-    /// Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. (default `8`, min `1`, max `8`, example `3`)
+    /// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (min `1`, max `8`, example `2`)
     pub limit: Option<i64>,
     /// Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. (example `ROE`)
     pub name: String,
@@ -3856,9 +3840,6 @@ pub enum FlowOfFundsType {
     /// `Q3`
     #[serde(rename = "Q3")]
     Q3,
-    /// `Q4`
-    #[serde(rename = "Q4")]
-    Q4,
 }
 
 impl FlowOfFundsType {
@@ -3870,7 +3851,6 @@ impl FlowOfFundsType {
             Self::Q1 => "Q1",
             Self::Q2 => "Q2",
             Self::Q3 => "Q3",
-            Self::Q4 => "Q4",
         }
     }
 }
@@ -3884,9 +3864,9 @@ impl std::fmt::Display for FlowOfFundsType {
 /// Query parameters for `GET /analysis/flow-of-funds/{code}` (Stock Flow of Funds).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct FlowOfFundsParams {
-    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (example `FY`)
+    /// Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (example `FY`)
     pub r#type: FlowOfFundsType,
-    /// Jumlah periode terakhir yang ditampilkan. (default `8`, min `1`, max `8`, example `8`)
+    /// Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (min `1`, max `8`, example `2`)
     pub limit: Option<i64>,
 }
 
@@ -4592,6 +4572,10 @@ pub struct NewsParams {
     pub limit: Option<i64>,
     /// Filter kode saham, mis. `BBCA` (opsional). (example `BBCA`)
     pub code: Option<String>,
+    /// Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. (example `2026-01-01`)
+    pub from: Option<String>,
+    /// Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. (example `2026-01-31`)
+    pub to: Option<String>,
 }
 
 impl NewsParams {
@@ -4605,6 +4589,12 @@ impl NewsParams {
         }
         if let Some(v) = &self.code {
             q.push(("code", v.to_string()));
+        }
+        if let Some(v) = &self.from {
+            q.push(("from", v.to_string()));
+        }
+        if let Some(v) = &self.to {
+            q.push(("to", v.to_string()));
         }
         q
     }
@@ -4761,6 +4751,10 @@ pub struct DisclosureParams {
     pub code: Option<String>,
     /// Filter tipe laporan (opsional, huruf besar/kecil bebas). (example `public_expose`)
     pub r#type: Option<DisclosureType>,
+    /// Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. (example `2026-01-01`)
+    pub from: Option<String>,
+    /// Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. (example `2026-01-31`)
+    pub to: Option<String>,
 }
 
 impl DisclosureParams {
@@ -4777,6 +4771,12 @@ impl DisclosureParams {
         }
         if let Some(v) = &self.r#type {
             q.push(("type", v.to_string()));
+        }
+        if let Some(v) = &self.from {
+            q.push(("from", v.to_string()));
+        }
+        if let Some(v) = &self.to {
+            q.push(("to", v.to_string()));
         }
         q
     }

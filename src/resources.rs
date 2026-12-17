@@ -153,6 +153,8 @@ impl AnalysisApi<'_> {
     ///
     /// Update: Every time there is a UMA announcement from the Indonesia Stock Exchange
     ///
+    /// Limited to data for the last 2 years
+    ///
     /// `GET /analysis/uma` — cache tier: `default`.
     pub async fn get_uma(&self, params: Option<&crate::params::UmaParams>) -> Result<crate::models::UmaResponse, InvezgoError> {
         self.client
@@ -176,6 +178,8 @@ impl AnalysisApi<'_> {
     ///   - active: true while the suspension is still in effect (end_date is null)
     ///
     /// Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange
+    ///
+    /// Limited to data for the last 2 years (suspensions still active or ended within the last 2 years are included)
     ///
     /// `GET /analysis/suspend` — cache tier: `default`.
     pub async fn get_suspend(&self, params: Option<&crate::params::SuspendParams>) -> Result<crate::models::SuspendResponse, InvezgoError> {
@@ -427,6 +431,8 @@ impl AnalysisApi<'_> {
     ///   - seller_dom: Seller investor type (D = domestic, F = foreign)
     ///   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
     ///   - avg_price: Average price (Rupiah); equals price when unavailable
+    ///
+    /// Today's complete running trade data is available from 18:00 WIB
     ///
     /// Limited to data for the last 3 months
     ///
@@ -1323,7 +1329,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/summary/stock/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all>.
@@ -1358,7 +1364,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/summary/broker/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/broker/AG?transaction=true&investor=all>.
@@ -1482,7 +1488,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/stalker/broker/{broker}/{stock}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/broker/AG>.
@@ -1519,7 +1525,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/stalker/list/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/broker/AG>.
@@ -1545,7 +1551,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/summary-chart/stock/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all>.
@@ -1571,7 +1577,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/summary-chart/broker/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/broker/AG?transaction=true&investor=all>.
@@ -1608,7 +1614,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/inventory-chart/stock/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/stock/BBCA?transaction=true&investor=all>.
@@ -1643,7 +1649,7 @@ impl AnalysisApi<'_> {
     /// Update: End of Day (EOD) every day at 18:00 WIB
     ///
     /// Limited to data for the last 2 years
-    /// Initial Data: 2016-01-01 \[ENTERPRISE\]
+    /// Initial Data: 2010-01-01 \[ENTERPRISE\]
     ///
     /// `GET /analysis/inventory-chart/broker/{code}` — cache tier: `default`.
     /// See <https://invezgo.com/id/analysis/summary/broker/AG?transaction=true&investor=all>.
@@ -2052,7 +2058,7 @@ impl AnalysisApi<'_> {
     /// Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end.
     ///
     /// Response:
-    /// - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+    /// - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
     ///   - label: Period label, e.g. "Q2 2025" or "FY 2024"
     ///   - year: Fiscal year
     ///   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2095,7 +2101,7 @@ impl AnalysisApi<'_> {
     /// Response:
     /// - account_id: Charted account ID (matches the `account` parameter); null if the account is not found
     /// - name: Financial statement account name; null if the account is not found
-    /// - points: Data points per period from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+    /// - points: Data points per period from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
     ///   - date: Report period end date (YYYY-MM-DD format)
     ///   - label: Period label, e.g. "Q2 2025" or "FY 2024"
     ///   - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data)
@@ -2124,7 +2130,7 @@ impl AnalysisApi<'_> {
     /// The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised.
     ///
     /// Response:
-    /// - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+    /// - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
     ///   - label: Period label, e.g. "Q2 2025" or "FY 2024"
     ///   - year: Fiscal year
     ///   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2262,6 +2268,8 @@ impl AnalysisApi<'_> {
     ///   - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION)
     ///   - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings)
     ///
+    /// Limited to data for the last 2 years
+    ///
     /// `GET /analysis/calendar` — cache tier: `default`.
     pub async fn get_calendar(&self, params: Option<&crate::params::CalendarParams>) -> Result<crate::models::CalendarResponse, InvezgoError> {
         self.client
@@ -2284,6 +2292,8 @@ impl AnalysisApi<'_> {
     ///   - content: News body as plain text (HTML-converted, paragraphs separated by a blank line)
     ///
     /// Update: Follows the latest news posts
+    ///
+    /// Limited to data for the last 2 years
     ///
     /// `GET /analysis/news` — cache tier: `default`.
     pub async fn get_news(&self, params: Option<&crate::params::NewsParams>) -> Result<crate::models::NewsResponse, InvezgoError> {
@@ -2314,6 +2324,8 @@ impl AnalysisApi<'_> {
     ///     - name: Attachment file name
     ///
     /// Update: Follows the latest report posts
+    ///
+    /// Limited to data for the last 2 years
     ///
     /// `GET /analysis/disclosure` — cache tier: `default`.
     pub async fn get_disclosure(&self, params: Option<&crate::params::DisclosureParams>) -> Result<crate::models::DisclosureResponse, InvezgoError> {

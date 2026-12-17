@@ -3335,7 +3335,7 @@ pub struct FinancialStatementResponse {
     /// Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value
     #[serde(default)]
     pub rows: Option<Vec<FinancialStatementRows>>,
-    /// Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection
+    /// Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
     #[serde(default)]
     pub columns: Option<Vec<FinancialStatementColumns>>,
 }
@@ -3403,7 +3403,7 @@ pub struct FinancialStatementChartResponse {
     /// Account name; null when `account` is not found in the statement
     #[serde(default)]
     pub name: Option<String>,
-    /// Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection
+    /// Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
     #[serde(default)]
     pub points: Option<Vec<FinancialStatementChartPoints>>,
     /// Charted account ID (echoes `account`); null when not found
@@ -3431,7 +3431,7 @@ pub struct KeystatResponse {
     /// Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value
     #[serde(default)]
     pub rows: Option<Vec<KeystatRows>>,
-    /// Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection
+    /// Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection
     #[serde(default)]
     pub columns: Option<Vec<KeystatColumns>>,
 }
